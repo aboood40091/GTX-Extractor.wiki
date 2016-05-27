@@ -1,6 +1,6 @@
-# Welcome to the GTX Extractor wiki!
+# # Welcome to the GTX Extractor wiki!
 
-This wiki shows documentations of Gfx2 (.gtx) file format.  
+# This wiki shows documentations of Gfx2 (.gtx) file format.  
 
 # File Header
 
