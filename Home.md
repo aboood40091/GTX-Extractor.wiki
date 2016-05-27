@@ -225,5 +225,5 @@ Type: u32
 Description: Unknown  
 _______________________________________________________________________________________________  
   
-# Formats
+# Image Formats
 WIP, coming soon.
