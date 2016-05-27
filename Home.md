@@ -34,7 +34,8 @@ Description: Padding, always <tt>0x00</tt> in NSMBU
 _______________________________________________________________________________________________  
   
 # Image Header
-The image header directly follows the file header, it consists of 32 bytes:  _______________________________________________________________________________________________  
+The image header directly follows the file header, it consists of 32 bytes:  
+_______________________________________________________________________________________________  
 Offset: 0x00  
 Size: 4  
 Description: Image Header, always <tt>0x42 0x4C 0x4B 0x7B</tt> (BLK{)  
@@ -65,7 +66,8 @@ Description: Padding, always <tt>0x00</tt> in NSMBU
 _______________________________________________________________________________________________  
   
 # Image data
-The image data and info directly follows the image header:  _______________________________________________________________________________________________  
+The image data and info directly follows the image header:  
+_______________________________________________________________________________________________  
 Offset: 0x00  
 Type: u32  
 Description: Unknown  
