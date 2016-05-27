@@ -1,2 +1,2 @@
-WIP
-2014-2016 Treeki, AboodXD.
+WIP  
+©2016 AboodXD.
