@@ -6,71 +6,79 @@ The file header consists of 32 bytes:
 _______________________________________________________________________________________________  
 Offset: 0x00  
 Size: 4  
-Description: File identifier, always <tt>0x47 0x66 0x78 0x32</tt> (Gfx2)  
+Description: Magic number, always <tt>0x47 0x66 0x78 0x32</tt> (Gfx2)  
 _______________________________________________________________________________________________  
 Offset: 0x04  
 Size: 4  
-Description: Unknown, always <tt>0x20</tt> in NSMBU  
+Description: Size of header in bytes - must match exactly, or header (and hence file) is unreadable, always <tt>0x20</tt>  
 _______________________________________________________________________________________________  
 Offset: 0x08  
 Size: 4  
-Description: Unknown, always <tt>0x07</tt> in NSMBU  
+Description: Major version number - must match exactly or header is unreadable, always <tt>0x07</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x0C  
 Size: 4  
-Description: Unknown, always <tt>0x01</tt> in NSMBU  
+Description: Minor version number - will warn if lower, always <tt>0x01</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x10  
 Size: 4  
-Description: Unknown, always <tt>0x02</tt> in NSMBU  
+Description: GPU version for which this file is designed for, cast to u32 (file is GPU dependent after all), always <tt>0x02</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x14  
 Size: 4  
-Description: Unknown, always <tt>0x01</tt> in NSMBU  
+Description: Align mode of this file, always <tt>0x01</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x18  
-Size: 8  
-Description: Padding, always <tt>0x00</tt> in NSMBU  
+Size: 4  
+Description: Padding, always <tt>0x00</tt>  
+_______________________________________________________________________________________________  
+Offset: 0x1C  
+Size: 4  
+Description: Padding, always <tt>0x00</tt>  
 _______________________________________________________________________________________________  
   
-# Image Header
+# Block Header
 The image header directly follows the file header, it consists of 32 bytes:  
 _______________________________________________________________________________________________  
 Offset: 0x00  
 Size: 4  
-Description: Image Header, always <tt>0x42 0x4C 0x4B 0x7B</tt> (BLK{)  
+Description: Magic number for block headers, always <tt>0x42 0x4C 0x4B 0x7B</tt> (BLK{)  
 _______________________________________________________________________________________________  
 Offset: 0x04  
 Size: 4  
-Description: Unknown, always <tt>0x20</tt> in NSMBU  
+Description: Size of block header in bytes, always <tt>0x20</tt>  
 _______________________________________________________________________________________________  
 Offset: 0x08  
 Size: 4  
-Description: Unknown, always <tt>0x01</tt> in NSMBU  
+Description: Major version number - must match exactly or this block is unreadable, always <tt>0x01</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x0C  
 Size: 4  
-Description: Padding?, always <tt>0x00</tt> in NSMBU  
+Description: Minor version number - will warn if lower, always <tt>0x00</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x10  
 Size: 4  
-Description: Unknown, always <tt>0x0B</tt> in NSMBU  
+Description: Block type, always <tt>0x0B</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x14  
 Size: 4  
-Description: Size of data (File size), always <tt>0x9C</tt> in NSMBU  
+Description: Size of the following data block, in bytes, always <tt>0x9C</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x18  
-Size: 8  
-Description: Padding, always <tt>0x00</tt> in NSMBU  
+Size: 4  
+Description: A unique identifier for this block, allowing it to be referenced by other blocks, always <tt>0x00</tt>  
+_______________________________________________________________________________________________  
+Offset: 0x1C  
+Size: 4  
+Description: An incrementing index for each instance of a given type, always <tt>0x00</tt>  
 _______________________________________________________________________________________________  
   
 # Image data
 The image data and info directly follows the image header:  
 _______________________________________________________________________________________________  
 Offset: 0x00  
-Type: u32  
-Description: Unknown  
+Type: Unknow  
+Description: Dim  
 _______________________________________________________________________________________________  
 Offset: 0x04  
 Type: u32  
@@ -82,147 +90,59 @@ Description: Height
 _______________________________________________________________________________________________  
 Offset: 0x0C  
 Type: u32  
-Description: Unknown  
+Description: Depth  
 _______________________________________________________________________________________________  
 Offset: 0x10  
 Type: u32  
-Description: Unknown  
+Description: Number of Mips  
 _______________________________________________________________________________________________  
 Offset: 0x14  
-Type: u32  
+Type: Unknown  
 Description: Format  
 _______________________________________________________________________________________________  
 Offset: 0x18  
-Type: u32  
-Description: Unknown  
+Type: Unknown  
+Description: AA Mode  
 _______________________________________________________________________________________________  
 Offset: 0x1C  
-Type: u32  
-Description: Unknown  
+Type: Unknown  
+Description: Use (This is what it's called)  
 _______________________________________________________________________________________________  
 Offset: 0x20  
 Type: u32  
-Description: Size of data (File size)  
+Description: Image size  
 _______________________________________________________________________________________________  
 Offset: 0x24  
 Type: u32  
-Description: Unknown  
+Description: Image Ptr  
 _______________________________________________________________________________________________  
 Offset: 0x28  
 Type: u32  
-Description: Unknown  
+Description: Mip size  
 _______________________________________________________________________________________________  
 Offset: 0x2C  
 Type: u32  
-Description: Unknown  
+Description: Mip Ptr  
 _______________________________________________________________________________________________  
 Offset: 0x30  
-Type: u32  
-Description: Unknown  
+Type: Unknown  
+Description: Tile mode  
 _______________________________________________________________________________________________  
 Offset: 0x34  
 Type: u32  
-Description: Unknown  
+Description: Swizzle  
 _______________________________________________________________________________________________  
 Offset: 0x38  
 Type: u32  
-Description: Unknown  
+Description: Alignment  
 _______________________________________________________________________________________________  
 Offset: 0x3C  
 Type: u32  
-Description: Unknown  
+Description: Pitch  
 _______________________________________________________________________________________________  
 Offset: 0x40  
 Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x44  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x48  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x4C  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x50  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x54  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x58  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x5C  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x60  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x64  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x68  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x6C  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x70  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x74  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x78  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x7C  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x80  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x84  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x88  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x8C  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x90  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x94  
-Type: u32  
-Description: Unknown  
-_______________________________________________________________________________________________  
-Offset: 0x98  
-Type: u32  
-Description: Unknown  
+Description: Mip Offset  
 _______________________________________________________________________________________________  
   
 # Image Formats
