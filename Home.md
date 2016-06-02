@@ -38,7 +38,7 @@ Description: Padding, always <tt>0x00</tt>
 _______________________________________________________________________________________________  
   
 # Block Header
-The image header directly follows the file header, it consists of 32 bytes:  
+The block header directly follows the file header, it consists of 32 bytes:  
 _______________________________________________________________________________________________  
 Offset: 0x00  
 Size: 4  
@@ -74,39 +74,47 @@ Description: An incrementing index for each instance of a given type, always <tt
 _______________________________________________________________________________________________  
   
 # Image data
-The image data and info directly follows the image header:  
+The image data and info directly follows the block header:  
 _______________________________________________________________________________________________  
 Offset: 0x00  
 Type: Unknow  
+Size: 4 bytes  
 Description: Dim  
 _______________________________________________________________________________________________  
 Offset: 0x04  
 Type: u32  
+Size: 4 bytes  
 Description: Width  
 _______________________________________________________________________________________________  
 Offset: 0x08  
 Type: u32  
+Size: 4 bytes  
 Description: Height  
 _______________________________________________________________________________________________  
 Offset: 0x0C  
 Type: u32  
+Size: 4 bytes  
 Description: Depth  
 _______________________________________________________________________________________________  
 Offset: 0x10  
 Type: u32  
+Size: 4 bytes  
 Description: Number of Mips  
 _______________________________________________________________________________________________  
 Offset: 0x14  
 Type: Unknown  
+Size: 4 bytes  
 Description: Format  
 _______________________________________________________________________________________________  
 Offset: 0x18  
 Type: Unknown  
+Size: 4 bytes  
 Description: AA Mode  
 _______________________________________________________________________________________________  
 Offset: 0x1C  
 Type: Unknown  
-Description: Use (This is what it's called)  
+Size: 4 bytes  
+Description: Use of this file (texture, shader, etc...)  
 _______________________________________________________________________________________________  
 Offset: 0x20  
 Type: u32  
@@ -114,34 +122,42 @@ Description: Image size
 _______________________________________________________________________________________________  
 Offset: 0x24  
 Type: u32  
-Description: Image Ptr  
+Size: 4 bytes  
+Description: Image Pointer  
 _______________________________________________________________________________________________  
 Offset: 0x28  
 Type: u32  
+Size: 4 bytes  
 Description: Mip size  
 _______________________________________________________________________________________________  
 Offset: 0x2C  
 Type: u32  
-Description: Mip Ptr  
+Size: 4 bytes  
+Description: Mip Pointer  
 _______________________________________________________________________________________________  
 Offset: 0x30  
 Type: Unknown  
+Size: 4 bytes  
 Description: Tile mode  
 _______________________________________________________________________________________________  
 Offset: 0x34  
 Type: u32  
+Size: 4 bytes  
 Description: Swizzle  
 _______________________________________________________________________________________________  
 Offset: 0x38  
 Type: u32  
+Size: 4 bytes  
 Description: Alignment  
 _______________________________________________________________________________________________  
 Offset: 0x3C  
 Type: u32  
+Size: 4 bytes  
 Description: Pitch  
 _______________________________________________________________________________________________  
 Offset: 0x40  
 Type: u32  
+Size: 13 bytes  
 Description: Mip Offset  
 _______________________________________________________________________________________________  
   
