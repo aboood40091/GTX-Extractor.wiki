@@ -58,11 +58,11 @@ Description: Minor version number - will warn if lower, always <tt>0x00</tt> in 
 _______________________________________________________________________________________________  
 Offset: 0x10  
 Size: 4  
-Description: Block type, always <tt>0x0B</tt> in NSMBU  
+Description: Block type, it determines the type of the following data 
 _______________________________________________________________________________________________  
 Offset: 0x14  
 Size: 4  
-Description: Size of the following data block, in bytes, always <tt>0x9C</tt> in NSMBU  
+Description: Size of the following data block, in bytes, always <tt>0x9C</tt> if the block type is <tt>0x0B</tt> in NSMBU  
 _______________________________________________________________________________________________  
 Offset: 0x18  
 Size: 4  
@@ -73,8 +73,8 @@ Size: 4
 Description: An incrementing index for each instance of a given type, always <tt>0x00</tt>  
 _______________________________________________________________________________________________  
   
-# Image data
-The image data and info directly follows the block header:  
+# Image info
+The image info directly follows the block header that has a block type <tt>0xC0</tt>:  
 _______________________________________________________________________________________________  
 Offset: 0x00  
 Type: Unknow  
