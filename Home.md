@@ -74,7 +74,7 @@ Description: An incrementing index for each instance of a given type, always <tt
 _______________________________________________________________________________________________  
   
 # Image info
-The image info directly follows the block header that has a block type <tt>0xC0</tt>:  
+The image info directly follows the block header that has a block type <tt>0xB0</tt>:  
 _______________________________________________________________________________________________  
 Offset: 0x00  
 Type: Unknow  
@@ -160,6 +160,9 @@ Type: u32
 Size: 13 bytes  
 Description: Mip Offset  
 _______________________________________________________________________________________________  
+  
+# Image data
+The (swizzled) image data directly follows the block header that has a block type <tt>0xC0</tt>  
   
 # Image Formats
 WIP, coming soon.
