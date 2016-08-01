@@ -62,7 +62,7 @@ Description: Block type, it determines the type of the following data
 _______________________________________________________________________________________________  
 Offset: 0x14  
 Size: 4  
-Description: Size of the following data block, in bytes, always <tt>0x9C</tt> if the block type is <tt>0x0B</tt> in NSMBU  
+Description: Size of the following data block, in bytes, always <tt>0x9C</tt> if the block type is <tt>0x0B</tt>  
 _______________________________________________________________________________________________  
 Offset: 0x18  
 Size: 4  
