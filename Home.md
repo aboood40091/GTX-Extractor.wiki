@@ -162,10 +162,10 @@ Description: Mip Offset
 _______________________________________________________________________________________________  
   
 # Image data
-The (swizzled) image data directly follows the block header that has a block type <tt>0xC0</tt>  
+The (swizzled) image data directly follows the block header that has a block type <tt>0x0C</tt>  
   
 # Image mipmaps
-The (swizzled) image mipmap data directly follows the block header that has a block type <tt>0xD0</tt>  
+The (swizzled) image mipmap data directly follows the block header that has a block type <tt>0x0D</tt>  
   
 # Image Formats
 WIP, coming soon.
