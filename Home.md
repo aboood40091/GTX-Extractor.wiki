@@ -74,7 +74,7 @@ Description: An incrementing index for each instance of a given type, always <tt
 _______________________________________________________________________________________________  
   
 # Image info
-The image info directly follows the block header that has a block type <tt>0xB0</tt>:  
+The image info directly follows the block header that has a block type <tt>0x0B</tt>:  
 _______________________________________________________________________________________________  
 Offset: 0x00  
 Type: Unknow  
@@ -163,6 +163,9 @@ ________________________________________________________________________________
   
 # Image data
 The (swizzled) image data directly follows the block header that has a block type <tt>0xC0</tt>  
+  
+# Image mipmaps
+The (swizzled) image mipmap data directly follows the block header that has a block type <tt>0xD0</tt>  
   
 # Image Formats
 WIP, coming soon.
